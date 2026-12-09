@@ -54,8 +54,8 @@ h2 {
 .label {
   font-size: 13px;
   color: #665477;
-  margin-top: 20px;
-  font-weight: bold;
+  margin-top: 22px;
+  font-weight: normal;
 }
 
 .value {
@@ -71,9 +71,9 @@ button {
   color: white;
   border: none;
   border-radius: 10px;
-  padding: 15px 20px;
-  margin: 15px 0;
-  font-size: 16px;
+  padding: 14px 20px;
+  margin: 10px 0 18px;
+  font-size: 15px;
   font-weight: bold;
   cursor: pointer;
   width: 100%;
@@ -87,12 +87,13 @@ button:focus-visible {
 .footer {
   font-size: 14px;
   color: #665477;
-  line-height: 1.5;
+  line-height: 1.8;
 }
 
 #status {
   color: #502080;
-  min-height: 20px;
+  min-height: 24px;
+  font-size: 14px;
 }
 </style>
 </head>
@@ -111,10 +112,10 @@ Christmas Charity Market!
 </p>
 
 <p>
-Your donation helps make a difference.
+Your generosity helps make a difference.
 </p>
 
-<h2>Donate via Bank Transfer</h2>
+<h2>Make a Donation</h2>
 
 <div class="details">
 
@@ -125,14 +126,30 @@ Stowarzyszenie Rodziców i Przyjaciół Dzieci
 Niewidomych i Słabowidzących „Tęcza”
 </div>
 
+<button type="button" onclick="copyRecipient()">
+Copy Recipient
+</button>
+
 <div class="label">BANK</div>
-<div class="value">Alior Bank</div>
+
+<div class="value">
+Alior Bank
+</div>
+
+<button type="button" onclick="copyText('Alior Bank', 'Bank name')">
+Copy Bank Name
+</button>
 
 <div class="label">ADDRESS</div>
+
 <div class="value">
 ul. Kopińska 6/10<br>
 02-321 Warszawa
 </div>
+
+<button type="button" onclick="copyText('ul. Kopińska 6/10, 02-321 Warszawa', 'Address')">
+Copy Address
+</button>
 
 <div class="label">ACCOUNT NUMBER</div>
 
@@ -140,7 +157,7 @@ ul. Kopińska 6/10<br>
 08 2490 0005 0000 4600 5579 8271
 </div>
 
-<button type="button" onclick="copyAccount()">
+<button type="button" onclick="copyText('08249000050000460055798271', 'Account number')">
 Copy Account Number
 </button>
 
@@ -157,18 +174,26 @@ Thank you for making a difference.
 </div>
 
 <script>
-async function copyAccount() {
-  const account = "08249000050000460055798271";
-  const status = document.getElementById("status");
+
+function copyRecipient() {
+  const recipient =
+    'Stowarzyszenie Rodziców i Przyjaciół Dzieci Niewidomych i Słabowidzących „Tęcza”';
+
+  copyText(recipient, 'Recipient');
+}
+
+async function copyText(text, label) {
+  const status = document.getElementById('status');
 
   try {
-    await navigator.clipboard.writeText(account);
-    status.textContent = "Account number copied!";
+    await navigator.clipboard.writeText(text);
+    status.textContent = label + ' copied successfully!';
   } catch (error) {
     status.textContent =
-      "Please select and copy the account number above.";
+      'Copying was blocked. Please select and copy the details above.';
   }
 }
+
 </script>
 
 </body>
